@@ -1,0 +1,11 @@
+﻿{
+    "scenario_id":  "CASE-009",
+    "scenario_type":  "vendor_outage",
+    "business_domain":  "Wealth Management",
+    "trigger_component_id":  "VEN-KYC-GLOBAL",
+    "trigger_failure_mode":  "timeout",
+    "simulation_priority":  "P3",
+    "initial_assumption":  "Primary dependency unavailable beyond tolerated retry window.",
+    "customer_impact_hint":  "Potential delay or failure in customer-facing journeys if blast radius reaches channel APIs.",
+    "target_recovery_sla_minutes":  120
+}

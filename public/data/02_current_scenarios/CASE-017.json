@@ -1,0 +1,11 @@
+﻿{
+    "scenario_id":  "CASE-017",
+    "scenario_type":  "database_failure",
+    "business_domain":  "Fraud Detection",
+    "trigger_component_id":  "DB-CUSTOMER-CORE",
+    "trigger_failure_mode":  "degraded",
+    "simulation_priority":  "P2",
+    "initial_assumption":  "Primary dependency unavailable beyond tolerated retry window.",
+    "customer_impact_hint":  "Potential delay or failure in customer-facing journeys if blast radius reaches channel APIs.",
+    "target_recovery_sla_minutes":  60
+}

@@ -1,0 +1,19 @@
+﻿{
+    "rule_id":  "SIM-CR-001",
+    "scenario_type":  "cloud_region_disruption",
+    "propagation_logic":  "Region-level disruption fans out through infrastructure and platform dependencies before application-level failures.",
+    "impact_modifiers":  [
+                             "cross-region active_active lowers blast radius",
+                             "single-cluster topology raises impact",
+                             "manual failover delays increase duration"
+                         ],
+    "recovery_heuristics":  [
+                                "route traffic to secondary region",
+                                "recover platform control plane",
+                                "restart critical services in dependency order"
+                            ],
+    "known_limitations":  [
+                              "network topology is simplified",
+                              "capacity constraints in secondary region are estimated"
+                          ]
+}

@@ -1,0 +1,19 @@
+﻿{
+    "rule_id":  "SIM-DB-001",
+    "scenario_type":  "database_failure",
+    "propagation_logic":  "Database unavailability impacts all hard data_flow dependencies; stale reads may continue for soft paths with degraded state.",
+    "impact_modifiers":  [
+                             "no redundancy creates immediate critical impact",
+                             "high write dependency amplifies outage",
+                             "read-only fallback can reduce severity"
+                         ],
+    "recovery_heuristics":  [
+                                "promote healthy replica or fail over",
+                                "restore write path",
+                                "reconcile stale data and replay queues"
+                            ],
+    "known_limitations":  [
+                              "does not simulate query-level workload skew",
+                              "replication lag estimates are coarse"
+                          ]
+}

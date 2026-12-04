@@ -1,0 +1,12 @@
+﻿{
+    "historical_incident_id":  "HIST-002",
+    "scenario_type":  "database_failure",
+    "trigger_pattern":  "Primary database lock contention",
+    "impacted_business_functions":  [
+                                        "BUS-PAYMENTS"
+                                    ],
+    "key_dependency_path":  "APP-PAYMENTS-SVC -\u003e DB-CUSTOMER-CORE",
+    "historical_impact_level":  "CRITICAL",
+    "recovery_outcome":  "Failover reduced impact after delayed promotion.",
+    "relevant_pattern":  "Single write-path database dependency drives severe blast radius."
+}

@@ -1,0 +1,19 @@
+﻿{
+    "rule_id":  "SIM-VEN-001",
+    "scenario_type":  "vendor_outage",
+    "propagation_logic":  "Vendor dependency failures propagate to consumers based on timeout behavior and availability of fallback flows.",
+    "impact_modifiers":  [
+                             "circuit breaker presence reduces spread",
+                             "manual process fallback reduces customer impact",
+                             "hard synchronous calls increase severity"
+                         ],
+    "recovery_heuristics":  [
+                                "activate fallback mode",
+                                "defer non-critical workflows",
+                                "resume normal flow after vendor stability confirmation"
+                            ],
+    "known_limitations":  [
+                              "vendor internal status is not observable",
+                              "fallback performance is approximated"
+                          ]
+}

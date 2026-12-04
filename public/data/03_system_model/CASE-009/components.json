@@ -1,0 +1,102 @@
+﻿[
+    {
+        "component_id":  "APP-CHANNEL-WEB",
+        "component_name":  "Digital Channel Web",
+        "component_type":  "application",
+        "owner_team":  "Channels Team",
+        "tier":  "edge",
+        "business_criticality":  "high",
+        "rto_minutes":  45,
+        "redundancy":  "active_active"
+    },
+    {
+        "component_id":  "APP-API-GW",
+        "component_name":  "Enterprise API Gateway",
+        "component_type":  "api",
+        "owner_team":  "Platform API Team",
+        "tier":  "edge",
+        "business_criticality":  "critical",
+        "rto_minutes":  20,
+        "redundancy":  "active_active"
+    },
+    {
+        "component_id":  "APP-PAYMENTS-SVC",
+        "component_name":  "Payments Service",
+        "component_type":  "application",
+        "owner_team":  "Payments Team",
+        "tier":  "service",
+        "business_criticality":  "critical",
+        "rto_minutes":  30,
+        "redundancy":  "active_passive"
+    },
+    {
+        "component_id":  "APP-RISK-SVC",
+        "component_name":  "Risk Decision Service",
+        "component_type":  "application",
+        "owner_team":  "Risk Team",
+        "tier":  "service",
+        "business_criticality":  "high",
+        "rto_minutes":  45,
+        "redundancy":  "active_passive"
+    },
+    {
+        "component_id":  "DB-CUSTOMER-CORE",
+        "component_name":  "Customer Core Database",
+        "component_type":  "database",
+        "owner_team":  "Data Platform Team",
+        "tier":  "data",
+        "business_criticality":  "critical",
+        "rto_minutes":  25,
+        "redundancy":  "none"
+    },
+    {
+        "component_id":  "CLOUD-REGION-PRIMARY",
+        "component_name":  "Primary Cloud Region",
+        "component_type":  "cloud_resource",
+        "owner_team":  "Cloud Ops Team",
+        "tier":  "platform",
+        "business_criticality":  "critical",
+        "rto_minutes":  30,
+        "redundancy":  "active_active"
+    },
+    {
+        "component_id":  "INF-K8S-CLUSTER-A",
+        "component_name":  "Kubernetes Cluster A",
+        "component_type":  "infrastructure",
+        "owner_team":  "SRE Team",
+        "tier":  "platform",
+        "business_criticality":  "high",
+        "rto_minutes":  35,
+        "redundancy":  "active_passive"
+    },
+    {
+        "component_id":  "VEN-KYC-GLOBAL",
+        "component_name":  "KYC Vendor Global",
+        "component_type":  "vendor_service",
+        "owner_team":  "Third Party Risk Team",
+        "tier":  "service",
+        "business_criticality":  "high",
+        "rto_minutes":  90,
+        "redundancy":  "none"
+    },
+    {
+        "component_id":  "BUS-ONBOARDING",
+        "component_name":  "Customer Onboarding Function",
+        "component_type":  "business_function",
+        "owner_team":  "Operations Team",
+        "tier":  "service",
+        "business_criticality":  "high",
+        "rto_minutes":  60,
+        "redundancy":  "none"
+    },
+    {
+        "component_id":  "BUS-PAYMENTS",
+        "component_name":  "Payments Processing Function",
+        "component_type":  "business_function",
+        "owner_team":  "Operations Team",
+        "tier":  "service",
+        "business_criticality":  "critical",
+        "rto_minutes":  30,
+        "redundancy":  "none"
+    }
+]

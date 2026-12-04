@@ -1,0 +1,72 @@
+﻿[
+    {
+        "from_component_id":  "APP-CHANNEL-WEB",
+        "to_component_id":  "APP-API-GW",
+        "dependency_type":  "runtime_call",
+        "strength":  "hard",
+        "slo_sensitivity":  "high"
+    },
+    {
+        "from_component_id":  "APP-API-GW",
+        "to_component_id":  "APP-PAYMENTS-SVC",
+        "dependency_type":  "runtime_call",
+        "strength":  "hard",
+        "slo_sensitivity":  "high"
+    },
+    {
+        "from_component_id":  "APP-API-GW",
+        "to_component_id":  "APP-RISK-SVC",
+        "dependency_type":  "runtime_call",
+        "strength":  "soft",
+        "slo_sensitivity":  "medium"
+    },
+    {
+        "from_component_id":  "APP-PAYMENTS-SVC",
+        "to_component_id":  "DB-CUSTOMER-CORE",
+        "dependency_type":  "data_flow",
+        "strength":  "hard",
+        "slo_sensitivity":  "high"
+    },
+    {
+        "from_component_id":  "APP-RISK-SVC",
+        "to_component_id":  "DB-CUSTOMER-CORE",
+        "dependency_type":  "data_flow",
+        "strength":  "soft",
+        "slo_sensitivity":  "medium"
+    },
+    {
+        "from_component_id":  "APP-PAYMENTS-SVC",
+        "to_component_id":  "VEN-KYC-GLOBAL",
+        "dependency_type":  "vendor_dependency",
+        "strength":  "soft",
+        "slo_sensitivity":  "medium"
+    },
+    {
+        "from_component_id":  "APP-PAYMENTS-SVC",
+        "to_component_id":  "INF-K8S-CLUSTER-A",
+        "dependency_type":  "infrastructure",
+        "strength":  "hard",
+        "slo_sensitivity":  "high"
+    },
+    {
+        "from_component_id":  "INF-K8S-CLUSTER-A",
+        "to_component_id":  "CLOUD-REGION-PRIMARY",
+        "dependency_type":  "infrastructure",
+        "strength":  "hard",
+        "slo_sensitivity":  "high"
+    },
+    {
+        "from_component_id":  "BUS-ONBOARDING",
+        "to_component_id":  "APP-CHANNEL-WEB",
+        "dependency_type":  "runtime_call",
+        "strength":  "hard",
+        "slo_sensitivity":  "high"
+    },
+    {
+        "from_component_id":  "BUS-PAYMENTS",
+        "to_component_id":  "APP-PAYMENTS-SVC",
+        "dependency_type":  "runtime_call",
+        "strength":  "hard",
+        "slo_sensitivity":  "high"
+    }
+]

@@ -1,0 +1,19 @@
+﻿{
+    "rule_id":  "SIM-DEP-001",
+    "scenario_type":  "deployment_failure",
+    "propagation_logic":  "Bad deployments first impact directly changed services, then propagate through runtime and data dependencies.",
+    "impact_modifiers":  [
+                             "canary gate quality changes propagation probability",
+                             "rollback readiness reduces duration",
+                             "schema incompatibility amplifies downstream impact"
+                         ],
+    "recovery_heuristics":  [
+                                "halt rollout and rollback quickly",
+                                "validate backward compatibility",
+                                "replay failed transactions safely"
+                            ],
+    "known_limitations":  [
+                              "code-level defect classes are not modeled",
+                              "deployment metadata granularity varies"
+                          ]
+}

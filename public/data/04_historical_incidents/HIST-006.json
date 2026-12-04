@@ -1,0 +1,12 @@
+﻿{
+    "historical_incident_id":  "HIST-006",
+    "scenario_type":  "database_failure",
+    "trigger_pattern":  "Replica lag and stale reads",
+    "impacted_business_functions":  [
+                                        "BUS-ONBOARDING"
+                                    ],
+    "key_dependency_path":  "APP-RISK-SVC -\u003e DB-CUSTOMER-CORE",
+    "historical_impact_level":  "HIGH",
+    "recovery_outcome":  "Read-only mode preserved onboarding with reduced throughput.",
+    "relevant_pattern":  "Data freshness constraints can elevate indirect business impact."
+}

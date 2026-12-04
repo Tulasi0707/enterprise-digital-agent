@@ -1,0 +1,72 @@
+﻿[
+    {
+        "component_id":  "APP-CHANNEL-WEB",
+        "baseline_status":  "healthy",
+        "error_rate_pct":  0.8,
+        "p95_latency_ms":  180,
+        "last_incident_days_ago":  17
+    },
+    {
+        "component_id":  "APP-API-GW",
+        "baseline_status":  "healthy",
+        "error_rate_pct":  0.6,
+        "p95_latency_ms":  120,
+        "last_incident_days_ago":  21
+    },
+    {
+        "component_id":  "APP-PAYMENTS-SVC",
+        "baseline_status":  "healthy",
+        "error_rate_pct":  0.9,
+        "p95_latency_ms":  210,
+        "last_incident_days_ago":  9
+    },
+    {
+        "component_id":  "APP-RISK-SVC",
+        "baseline_status":  "healthy",
+        "error_rate_pct":  1.1,
+        "p95_latency_ms":  260,
+        "last_incident_days_ago":  13
+    },
+    {
+        "component_id":  "DB-CUSTOMER-CORE",
+        "baseline_status":  "degraded",
+        "error_rate_pct":  2.8,
+        "p95_latency_ms":  360,
+        "last_incident_days_ago":  15
+    },
+    {
+        "component_id":  "CLOUD-REGION-PRIMARY",
+        "baseline_status":  "healthy",
+        "error_rate_pct":  0.3,
+        "p95_latency_ms":  95,
+        "last_incident_days_ago":  40
+    },
+    {
+        "component_id":  "INF-K8S-CLUSTER-A",
+        "baseline_status":  "healthy",
+        "error_rate_pct":  0.7,
+        "p95_latency_ms":  130,
+        "last_incident_days_ago":  26
+    },
+    {
+        "component_id":  "VEN-KYC-GLOBAL",
+        "baseline_status":  "degraded",
+        "error_rate_pct":  4,
+        "p95_latency_ms":  510,
+        "last_incident_days_ago":  12
+    },
+    {
+        "component_id":  "BUS-ONBOARDING",
+        "baseline_status":  "healthy",
+        "error_rate_pct":  0,
+        "p95_latency_ms":  0,
+        "last_incident_days_ago":  0
+    },
+    {
+        "component_id":  "BUS-PAYMENTS",
+        "baseline_status":  "healthy",
+        "error_rate_pct":  0,
+        "p95_latency_ms":  0,
+        "last_incident_days_ago":  0
+    }
+]

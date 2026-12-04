@@ -1,0 +1,12 @@
+﻿{
+    "historical_incident_id":  "HIST-008",
+    "scenario_type":  "cloud_region_disruption",
+    "trigger_pattern":  "Inter-zone network partition",
+    "impacted_business_functions":  [
+                                        "BUS-PAYMENTS"
+                                    ],
+    "key_dependency_path":  "CLOUD-REGION-PRIMARY -\u003e INF-K8S-CLUSTER-A -\u003e APP-PAYMENTS-SVC",
+    "historical_impact_level":  "HIGH",
+    "recovery_outcome":  "Traffic engineering reduced payment declines.",
+    "relevant_pattern":  "Infrastructure partition affects latency-sensitive transaction paths first."
+}

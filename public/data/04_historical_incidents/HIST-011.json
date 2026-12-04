@@ -1,0 +1,12 @@
+﻿{
+    "historical_incident_id":  "HIST-011",
+    "scenario_type":  "application_outage",
+    "trigger_pattern":  "API rate limiter misconfiguration",
+    "impacted_business_functions":  [
+                                        "BUS-ONBOARDING"
+                                    ],
+    "key_dependency_path":  "APP-CHANNEL-WEB -\u003e APP-API-GW",
+    "historical_impact_level":  "LOW",
+    "recovery_outcome":  "Config correction completed with minimal customer impact.",
+    "relevant_pattern":  "Misconfiguration can be high-frequency but low-blast when quickly reversible."
+}

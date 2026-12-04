@@ -1,0 +1,19 @@
+﻿{
+    "rule_id":  "SIM-APP-001",
+    "scenario_type":  "application_outage",
+    "propagation_logic":  "If a critical application is down, hard runtime dependencies are impacted immediately; soft dependencies become degraded first.",
+    "impact_modifiers":  [
+                             "redundancy active_active reduces direct impact one level",
+                             "high slo_sensitivity increases propagation score",
+                             "critical business_criticality raises final impact"
+                         ],
+    "recovery_heuristics":  [
+                                "restore edge/API availability first",
+                                "stabilize transaction services",
+                                "verify downstream data consistency"
+                            ],
+    "known_limitations":  [
+                              "does not model per-endpoint isolation",
+                              "assumes dependency metadata is complete"
+                          ]
+}

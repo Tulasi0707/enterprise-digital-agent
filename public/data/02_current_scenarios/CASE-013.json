@@ -1,0 +1,11 @@
+﻿{
+    "scenario_id":  "CASE-013",
+    "scenario_type":  "cloud_region_disruption",
+    "business_domain":  "Trade Finance",
+    "trigger_component_id":  "CLOUD-REGION-PRIMARY",
+    "trigger_failure_mode":  "latency_spike",
+    "simulation_priority":  "P1",
+    "initial_assumption":  "Primary dependency unavailable beyond tolerated retry window.",
+    "customer_impact_hint":  "Potential delay or failure in customer-facing journeys if blast radius reaches channel APIs.",
+    "target_recovery_sla_minutes":  30
+}

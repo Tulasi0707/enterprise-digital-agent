@@ -1,0 +1,11 @@
+﻿{
+    "scenario_id":  "CASE-005",
+    "scenario_type":  "deployment_failure",
+    "business_domain":  "Customer Onboarding",
+    "trigger_component_id":  "APP-PAYMENTS-SVC",
+    "trigger_failure_mode":  "data_stale",
+    "simulation_priority":  "P2",
+    "initial_assumption":  "Primary dependency unavailable beyond tolerated retry window.",
+    "customer_impact_hint":  "Potential delay or failure in customer-facing journeys if blast radius reaches channel APIs.",
+    "target_recovery_sla_minutes":  60
+}

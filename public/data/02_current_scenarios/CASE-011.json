@@ -1,0 +1,11 @@
+﻿{
+    "scenario_id":  "CASE-011",
+    "scenario_type":  "application_outage",
+    "business_domain":  "Payments",
+    "trigger_component_id":  "APP-API-GW",
+    "trigger_failure_mode":  "down",
+    "simulation_priority":  "P2",
+    "initial_assumption":  "Primary dependency unavailable beyond tolerated retry window.",
+    "customer_impact_hint":  "Potential delay or failure in customer-facing journeys if blast radius reaches channel APIs.",
+    "target_recovery_sla_minutes":  60
+}

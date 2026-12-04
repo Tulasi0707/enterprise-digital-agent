@@ -1,0 +1,13 @@
+﻿{
+    "historical_incident_id":  "HIST-003",
+    "scenario_type":  "cloud_region_disruption",
+    "trigger_pattern":  "Regional control plane outage",
+    "impacted_business_functions":  [
+                                        "BUS-ONBOARDING",
+                                        "BUS-PAYMENTS"
+                                    ],
+    "key_dependency_path":  "CLOUD-REGION-PRIMARY -\u003e INF-K8S-CLUSTER-A -\u003e APP-API-GW",
+    "historical_impact_level":  "CRITICAL",
+    "recovery_outcome":  "Cross-region reroute succeeded with partial degradation.",
+    "relevant_pattern":  "Platform outages fan out quickly across multiple domains."
+}

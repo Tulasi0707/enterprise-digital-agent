@@ -1,0 +1,13 @@
+﻿{
+    "historical_incident_id":  "HIST-001",
+    "scenario_type":  "application_outage",
+    "trigger_pattern":  "API gateway thread pool exhaustion",
+    "impacted_business_functions":  [
+                                        "BUS-ONBOARDING",
+                                        "BUS-PAYMENTS"
+                                    ],
+    "key_dependency_path":  "APP-CHANNEL-WEB -\u003e APP-API-GW -\u003e APP-PAYMENTS-SVC",
+    "historical_impact_level":  "HIGH",
+    "recovery_outcome":  "Mitigated in 42 minutes by traffic shedding and autoscale.",
+    "relevant_pattern":  "Edge API saturation can cascade to core transaction services."
+}

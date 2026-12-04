@@ -1,0 +1,19 @@
+﻿{
+    "rule_id":  "SIM-GLOBAL-001",
+    "scenario_type":  "global",
+    "propagation_logic":  "Global scoring combines dependency depth, strength, sensitivity, and business criticality.",
+    "impact_modifiers":  [
+                             "direct impact weight 0.55",
+                             "indirect impact weight 0.30",
+                             "business criticality weight 0.15"
+                         ],
+    "recovery_heuristics":  [
+                                "recover highest criticality with shortest feasible RTO first",
+                                "prefer actions that collapse multiple dependency paths",
+                                "document assumptions and unresolved uncertainty"
+                            ],
+    "known_limitations":  [
+                              "weights are heuristic and not environment-trained",
+                              "simulator does not model human response delay"
+                          ]
+}

@@ -1,0 +1,12 @@
+﻿{
+    "historical_incident_id":  "HIST-007",
+    "scenario_type":  "application_outage",
+    "trigger_pattern":  "Authentication sidecar crash loop",
+    "impacted_business_functions":  [
+                                        "BUS-ONBOARDING"
+                                    ],
+    "key_dependency_path":  "APP-CHANNEL-WEB -\u003e APP-API-GW",
+    "historical_impact_level":  "MEDIUM",
+    "recovery_outcome":  "Hotfix and pod restart completed in 25 minutes.",
+    "relevant_pattern":  "Edge path instability may remain localized if core services stay healthy."
+}

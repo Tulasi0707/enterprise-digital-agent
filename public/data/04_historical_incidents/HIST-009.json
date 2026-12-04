@@ -1,0 +1,13 @@
+﻿{
+    "historical_incident_id":  "HIST-009",
+    "scenario_type":  "vendor_outage",
+    "trigger_pattern":  "Vendor certificate expiration",
+    "impacted_business_functions":  [
+                                        "BUS-ONBOARDING",
+                                        "BUS-PAYMENTS"
+                                    ],
+    "key_dependency_path":  "APP-PAYMENTS-SVC -\u003e VEN-KYC-GLOBAL",
+    "historical_impact_level":  "HIGH",
+    "recovery_outcome":  "Manual verification fallback activated after 50 minutes.",
+    "relevant_pattern":  "Vendor trust-chain failures can impact both compliance and throughput."
+}
