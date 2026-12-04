@@ -42,12 +42,12 @@ export const ScenarioDashboard = () => {
 
   const handleSimulateRow = async (scenarioId) => {
     await runScenarioSimulation({ scenarioId });
-    navigate('/walkthrough');
+    navigate('/operator/simulation');
   };
 
   const handleOpenRow = async (scenarioId) => {
     await selectScenario(scenarioId);
-    navigate('/walkthrough');
+    navigate('/operator/simulation');
   };
 
   return (

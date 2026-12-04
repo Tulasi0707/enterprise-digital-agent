@@ -5,7 +5,7 @@ import { useEnterprise } from '../hooks/useEnterpriseContext.jsx';
 import { DecisionBadge, ImpactBadge } from '../components/common/Badges.jsx';
 import { formatDateTime, formatFailureMode } from '../utils/formatters.js';
 
-export const AuditTrail = () => {
+export const AuditTrail = ({ readOnly = false }) => {
   const navigate = useNavigate();
   const { auditEntries, clearAllAudit, loadAuditSnapshot } = useEnterprise();
   const [selectedEntry, setSelectedEntry] = useState(null);
@@ -13,7 +13,7 @@ export const AuditTrail = () => {
 
   const handleOpenInWalkthrough = async (entry) => {
     await loadAuditSnapshot(entry);
-    navigate('/walkthrough');
+    navigate('/operator/simulation');
   };
 
   return (
@@ -29,7 +29,7 @@ export const AuditTrail = () => {
           </p>
         </div>
 
-        {auditEntries.length > 0 && (
+        {auditEntries.length > 0 && !readOnly && (
           <button
             type="button"
             onClick={() => setConfirmClear(true)}
@@ -44,15 +44,19 @@ export const AuditTrail = () => {
         <div className="bg-[#102943] border border-slate-700/60 rounded-xl p-10 text-center space-y-3">
           <p className="text-sm text-slate-300">No simulation audit records stored yet.</p>
           <p className="text-xs text-slate-400">
-            Run any scenario simulation from the Scenario Dashboard or Simulation Walkthrough to generate traceable audit logs.
+            {readOnly
+              ? 'Operators have not executed any failure simulations yet.'
+              : 'Run any scenario simulation from the Scenario Dashboard or Simulation Walkthrough to generate traceable audit logs.'}
           </p>
-          <button
-            type="button"
-            onClick={() => navigate('/walkthrough')}
-            className="px-4 py-2 rounded-lg bg-[#2388E8] hover:bg-sky-500 text-white text-xs font-semibold"
-          >
-            Go to Simulation Walkthrough
-          </button>
+          {!readOnly && (
+            <button
+              type="button"
+              onClick={() => navigate('/operator/simulation')}
+              className="px-4 py-2 rounded-lg bg-[#2388E8] hover:bg-sky-500 text-white text-xs font-semibold"
+            >
+              Go to Simulation Walkthrough
+            </button>
+          )}
         </div>
       ) : (
         <div className="bg-[#102943] border border-slate-700/60 rounded-xl overflow-hidden">
@@ -189,13 +193,15 @@ export const AuditTrail = () => {
               >
                 Close
               </button>
-              <button
-                type="button"
-                onClick={() => handleOpenInWalkthrough(selectedEntry)}
-                className="px-4 py-2 rounded-lg bg-[#2388E8] hover:bg-sky-500 text-white text-xs font-semibold"
-              >
-                Restore in Walkthrough
-              </button>
+              {!readOnly && (
+                <button
+                  type="button"
+                  onClick={() => handleOpenInWalkthrough(selectedEntry)}
+                  className="px-4 py-2 rounded-lg bg-[#2388E8] hover:bg-sky-500 text-white text-xs font-semibold"
+                >
+                  Restore in Walkthrough
+                </button>
+              )}
             </div>
           </div>
         </div>

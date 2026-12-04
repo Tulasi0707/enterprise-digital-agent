@@ -4,16 +4,19 @@ import { Bar, BarChart, CartesianGrid, ReferenceLine, ResponsiveContainer, Toolt
 import { useEnterprise } from '../hooks/useEnterpriseContext.jsx';
 import { ImpactBadge, PriorityBadge } from '../components/common/Badges.jsx';
 
-export const RecoveryPlanning = () => {
-  const { selectedScenarioId, activeBundle, activeSimulation, runScenarioSimulation } =
+export const RecoveryPlanning = ({ readOnly = false }) => {
+  const { selectedScenarioId, activeBundle, activeSimulation, runScenarioSimulation, auditEntries } =
     useEnterprise();
 
   const [completedIds, setCompletedIds] = useState(new Set());
 
   const sim =
-    activeSimulation && activeSimulation.scenarioId === selectedScenarioId ? activeSimulation : null;
+    (activeSimulation && activeSimulation.scenarioId === selectedScenarioId
+      ? activeSimulation
+      : null) ?? (readOnly ? auditEntries[0]?.resultSnapshot ?? null : null);
 
   const toggleRecovered = (id) => {
+    if (readOnly) return;
     setCompletedIds((prev) => {
       const next = new Set(prev);
       if (next.has(id)) next.delete(id);
@@ -30,15 +33,19 @@ export const RecoveryPlanning = () => {
         </div>
         <h2 className="text-lg font-bold text-white">Recovery Planning ({selectedScenarioId})</h2>
         <p className="text-xs text-slate-300 max-w-lg mx-auto">
-          Simulate {selectedScenarioId} to compute the ranked recovery sequence ordered by business criticality, RTO, dependency path collapse, and scenario heuristics.
+          {readOnly
+            ? 'No operator simulation reports have been generated yet. Once an Operator runs a simulation, the ranked recovery report will appear here in read-only mode.'
+            : `Simulate ${selectedScenarioId} to compute the ranked recovery sequence ordered by business criticality, RTO, dependency path collapse, and scenario heuristics.`}
         </p>
-        <button
-          type="button"
-          onClick={() => runScenarioSimulation({ scenarioId: selectedScenarioId })}
-          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#2388E8] hover:bg-sky-500 text-white text-xs font-semibold"
-        >
-          <Play className="w-3.5 h-3.5" /> Generate Recovery Plan
-        </button>
+        {!readOnly && (
+          <button
+            type="button"
+            onClick={() => runScenarioSimulation({ scenarioId: selectedScenarioId })}
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#2388E8] hover:bg-sky-500 text-white text-xs font-semibold"
+          >
+            <Play className="w-3.5 h-3.5" /> Generate Recovery Plan
+          </button>
+        )}
       </div>
     );
   }

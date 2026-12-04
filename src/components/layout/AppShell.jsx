@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Outlet } from 'react-router-dom';
 import { AlertTriangle, Loader2 } from 'lucide-react';
 import { Sidebar } from './Sidebar.jsx';
 import { TopBar } from './TopBar.jsx';
@@ -50,7 +51,7 @@ export const AppShell = ({ children }) => {
               </div>
             </div>
           ) : (
-            children
+            children ?? <Outlet />
           )}
         </main>
       </div>

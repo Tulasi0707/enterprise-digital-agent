@@ -7,7 +7,7 @@ import { HealthBadge, ImpactBadge } from '../components/common/Badges.jsx';
 import { ComponentTypeIcon } from '../components/common/ComponentTypeIcon.jsx';
 import { formatComponentType, formatRedundancy } from '../utils/formatters.js';
 
-export const ComponentExplorer = () => {
+export const ComponentExplorer = ({ readOnly = false }) => {
   const navigate = useNavigate();
   const {
     scenarios,
@@ -51,11 +51,12 @@ export const ComponentExplorer = () => {
   }, [components, search, typeFilter, criticalityFilter, teamFilter, redundancyFilter, healthFilter]);
 
   const handleSimulate = async (componentId) => {
+    if (readOnly) return;
     await runScenarioSimulation({
       scenarioId: selectedScenarioId,
       triggerComponentId: componentId,
     });
-    navigate('/walkthrough');
+    navigate('/operator/simulation');
   };
 
   return (
@@ -235,7 +236,7 @@ export const ComponentExplorer = () => {
               onSelectComponentId={(id) =>
                 setSelectedComp(components.find((c) => c.component_id === id) ?? null)
               }
-              onSimulateComponent={handleSimulate}
+              onSimulateComponent={readOnly ? undefined : handleSimulate}
             />
           </div>
         )}

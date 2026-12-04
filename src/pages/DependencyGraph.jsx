@@ -5,7 +5,7 @@ import { useEnterprise } from '../hooks/useEnterpriseContext.jsx';
 import { EnterpriseGraphCanvas } from '../components/graph/EnterpriseGraphCanvas.jsx';
 import { ComponentDetailPanel } from '../components/graph/ComponentDetailPanel.jsx';
 
-export const DependencyGraph = () => {
+export const DependencyGraph = ({ readOnly = false }) => {
   const navigate = useNavigate();
   const {
     scenarios,
@@ -32,11 +32,12 @@ export const DependencyGraph = () => {
   };
 
   const handleSimulateNode = async (componentId) => {
+    if (readOnly) return;
     await runScenarioSimulation({
       scenarioId: selectedScenarioId,
       triggerComponentId: componentId,
     });
-    navigate('/walkthrough');
+    navigate('/operator/simulation');
   };
 
   return (
@@ -195,7 +196,7 @@ export const DependencyGraph = () => {
               allComponents={components}
               onClose={() => setSelectedComponent(null)}
               onSelectComponentId={handleSelectById}
-              onSimulateComponent={handleSimulateNode}
+              onSimulateComponent={readOnly ? undefined : handleSimulateNode}
             />
           </div>
         )}

@@ -41,8 +41,19 @@ import {
   formatScenarioType,
 } from '../utils/formatters.js';
 
-export const Overview = () => {
+import { useAuth } from '../hooks/AuthContext.jsx';
+import { ROLES } from '../services/authService.js';
+
+export const Overview = ({ readOnly = false }) => {
   const navigate = useNavigate();
+  const { user } = useAuth();
+  const isOperator = user?.role === ROLES.OPERATOR && !readOnly;
+  const routePrefix =
+    user?.role === ROLES.ADMIN
+      ? '/admin'
+      : user?.role === ROLES.VIEWER_MANAGER
+        ? '/viewer'
+        : '/operator';
   const {
     scenarios,
     activeBundle,
@@ -159,10 +170,16 @@ export const Overview = () => {
 
   const handleOpenWalkthrough = async (scenario, autoSimulate = false) => {
     await selectScenario(scenario.scenario_id);
-    if (autoSimulate) {
-      await runScenarioSimulation({ scenarioId: scenario.scenario_id });
+    if (isOperator) {
+      if (autoSimulate) {
+        await runScenarioSimulation({ scenarioId: scenario.scenario_id });
+      }
+      navigate('/operator/simulation');
+    } else if (user?.role === ROLES.VIEWER_MANAGER) {
+      navigate('/viewer/reports');
+    } else {
+      navigate('/admin/systems');
     }
-    navigate('/walkthrough');
   };
 
   const toggleSort = (field) => {
@@ -192,19 +209,25 @@ export const Overview = () => {
         <div className="flex flex-wrap items-center gap-2.5 shrink-0">
           <button
             type="button"
-            onClick={() => navigate('/graph')}
+            onClick={() =>
+              navigate(
+                routePrefix === '/admin' ? '/admin/systems' : `${routePrefix}/dependency-graph`,
+              )
+            }
             className="px-3.5 py-2 rounded-lg bg-[#071426] hover:bg-slate-900 text-slate-200 border border-slate-700 text-xs font-semibold transition-colors"
           >
-            Inspect Topology Graph
+            {routePrefix === '/admin' ? 'Inspect Systems' : 'Inspect Topology Graph'}
           </button>
-          <button
-            type="button"
-            onClick={() => navigate('/walkthrough')}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#2388E8] hover:bg-sky-500 text-white text-xs font-semibold transition-colors shadow-lg shadow-[#2388E8]/25"
-          >
-            <Play className="w-3.5 h-3.5" />
-            Launch Simulation Walkthrough
-          </button>
+          {isOperator && (
+            <button
+              type="button"
+              onClick={() => navigate('/operator/simulation')}
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#2388E8] hover:bg-sky-500 text-white text-xs font-semibold transition-colors shadow-lg shadow-[#2388E8]/25"
+            >
+              <Play className="w-3.5 h-3.5" />
+              Launch Simulation Walkthrough
+            </button>
+          )}
         </div>
       </div>
 
@@ -215,7 +238,13 @@ export const Overview = () => {
           sublabel={`${metrics.totalAcrossAllModels} records across 20 cases`}
           icon={Cpu}
           accent="blue"
-          onClick={() => navigate('/components')}
+          onClick={
+            routePrefix === '/admin'
+              ? () => navigate('/admin/systems')
+              : isOperator
+                ? () => navigate('/operator/components')
+                : undefined
+          }
         />
         <MetricCard
           label="Applications"
@@ -244,7 +273,9 @@ export const Overview = () => {
           sublabel={`${metrics.totalDepsAcrossAllModels} edges across 20 models`}
           icon={GitFork}
           accent="blue"
-          onClick={() => navigate('/graph')}
+          onClick={
+            routePrefix !== '/admin' ? () => navigate(`${routePrefix}/dependency-graph`) : undefined
+          }
         />
         <MetricCard
           label="Critical Components"
@@ -259,7 +290,11 @@ export const Overview = () => {
           sublabel="Stored in local audit trail"
           icon={Activity}
           accent="green"
-          onClick={() => navigate('/audit')}
+          onClick={
+            routePrefix === '/admin'
+              ? () => navigate('/admin/activity')
+              : () => navigate(`${routePrefix}/audit-trail`)
+          }
         />
         <MetricCard
           label="Identified SPOFs"
@@ -267,7 +302,13 @@ export const Overview = () => {
           sublabel="No-redundancy critical bottlenecks"
           icon={ShieldAlert}
           accent="red"
-          onClick={() => navigate('/resilience')}
+          onClick={
+            routePrefix === '/viewer'
+              ? () => navigate('/viewer/resilience-insights')
+              : isOperator
+                ? () => navigate('/operator/resilience')
+                : undefined
+          }
         />
       </div>
 
@@ -391,7 +432,9 @@ export const Overview = () => {
             </h3>
             <button
               type="button"
-              onClick={() => navigate('/audit')}
+              onClick={() =>
+                navigate(routePrefix === '/admin' ? '/admin/activity' : `${routePrefix}/audit-trail`)
+              }
               className="text-xs text-[#38BDF8] hover:underline"
             >
               View All
@@ -400,13 +443,15 @@ export const Overview = () => {
           {auditEntries.length === 0 ? (
             <div className="h-44 flex flex-col items-center justify-center text-center text-xs text-slate-400 border border-dashed border-slate-700 rounded-lg p-4">
               <p>No simulations executed yet in this browser session.</p>
-              <button
-                type="button"
-                onClick={() => navigate('/walkthrough')}
-                className="mt-2.5 px-3 py-1.5 rounded-lg bg-[#2388E8] text-white font-semibold"
-              >
-                Run First Simulation
-              </button>
+              {isOperator && (
+                <button
+                  type="button"
+                  onClick={() => navigate('/operator/simulation')}
+                  className="mt-2.5 px-3 py-1.5 rounded-lg bg-[#2388E8] text-white font-semibold"
+                >
+                  Run First Simulation
+                </button>
+              )}
             </div>
           ) : (
             <div className="space-y-2 max-h-60 overflow-y-auto pr-1">
@@ -587,13 +632,23 @@ export const Overview = () => {
                       <WorkflowStatusBadge status={state?.status ?? 'NOT_STARTED'} />
                     </td>
                     <td className="py-3 px-3 text-right" onClick={(e) => e.stopPropagation()}>
-                      <button
-                        type="button"
-                        onClick={() => handleOpenWalkthrough(s, true)}
-                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-[#2388E8] hover:bg-sky-500 text-white font-semibold text-[11px] transition-colors"
-                      >
-                        <Play className="w-3 h-3" /> Simulate
-                      </button>
+                      {isOperator ? (
+                        <button
+                          type="button"
+                          onClick={() => handleOpenWalkthrough(s, true)}
+                          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-[#2388E8] hover:bg-sky-500 text-white font-semibold text-[11px] transition-colors"
+                        >
+                          <Play className="w-3 h-3" /> Simulate
+                        </button>
+                      ) : (
+                        <button
+                          type="button"
+                          onClick={() => handleOpenWalkthrough(s, false)}
+                          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-[#0B1D33] hover:bg-slate-800 text-sky-300 border border-slate-700 font-semibold text-[11px] transition-colors"
+                        >
+                          Inspect
+                        </button>
+                      )}
                     </td>
                   </tr>
                 );

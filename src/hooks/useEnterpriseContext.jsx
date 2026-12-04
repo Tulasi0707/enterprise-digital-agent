@@ -15,6 +15,7 @@ import {
   updateAuditDecision,
   upsertScenarioState,
 } from '../services/auditService.js';
+import { getCurrentSession, logPlatformActivity } from '../services/authService.js';
 
 const EnterpriseContext = createContext(null);
 
@@ -95,6 +96,15 @@ export const EnterpriseProvider = ({ children }) => {
       recordSimulationAudit(result);
       setAuditEntries(getAuditEntries());
       setScenarioStates(getAllScenarioStates());
+
+      const session = getCurrentSession();
+      logPlatformActivity(
+        'SIMULATION_EXECUTED',
+        session?.user?.email ?? 'operator@wellsfargo-demo.com',
+        session?.user?.role ?? 'OPERATOR',
+        `Simulated ${result.failureMode.toUpperCase()} on ${result.triggerComponentId} (${result.scenarioId}) -> ${result.impactClassification.overallLevel}`,
+      );
+
       return result;
     },
     [selectedScenarioId],
@@ -108,6 +118,14 @@ export const EnterpriseProvider = ({ children }) => {
     const nextEntries = updateAuditDecision(simulationId, decision, overrideLevel, notes);
     setAuditEntries(nextEntries);
     setScenarioStates(getAllScenarioStates());
+
+    const session = getCurrentSession();
+    logPlatformActivity(
+      'HUMAN_DECISION_RECORDED',
+      session?.user?.email ?? 'operator@wellsfargo-demo.com',
+      session?.user?.role ?? 'OPERATOR',
+      `Marked ${simulationId} as ${decision}${overrideLevel ? ` (${overrideLevel})` : ''}`,
+    );
   }, []);
 
   const clearAllAudit = useCallback(() => {

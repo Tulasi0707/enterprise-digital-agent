@@ -34,7 +34,7 @@ export const ImpactAssessment = () => {
           </button>
           <button
             type="button"
-            onClick={() => navigate('/walkthrough')}
+            onClick={() => navigate('/operator/simulation')}
             className="px-4 py-2 rounded-lg bg-[#0B1D33] hover:bg-slate-800 border border-slate-700 text-xs text-slate-200"
           >
             Open Walkthrough
